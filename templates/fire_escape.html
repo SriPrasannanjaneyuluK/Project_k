@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div id="floor-map" class="floor-map-container">
+                <!-- Floor map will be loaded here -->
+                <canvas id="floorCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="alert alert-info" id="status-message">
+                System Status: Waiting for sensor signals...
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include necessary JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+<script src="{{ url_for('static', filename='js/fire_escape.js') }}"></script>
+
+<style>
+.floor-map-container {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+}
+
+#floorCanvas {
+    width: 100%;
+    height: 100%;
+}
+
+.route-arrow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.route-arrow.active {
+    background-color: #28a745;
+    animation: pulse 1s infinite;
+}
+
+.fire-animation {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    display: none;
+}
+
+.fire-animation.active {
+    display: block;
+    animation: fire 1s infinite;
+}
+
+.fire-extinguisher {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #dc3545;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.fire-extinguisher.blinking {
+    animation: blink 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes fire {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+</style>
+{% endblock %} 
