@@ -1,7 +1,11 @@
 {
+  "name": "fireescapefrontend",
+  "version": "1.0.0",
+  "private": true,
   "dependencies": {
     "@react-three/drei": "^9.99.0",
     "@react-three/fiber": "^8.15.16",
+    "mqtt": "^5.15.0",
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

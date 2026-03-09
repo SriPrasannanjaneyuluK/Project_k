@@ -2,7 +2,8 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber';
 import { useGLTF, OrbitControls } from '@react-three/drei';
 import PropTypes from 'prop-types';
-import ModelScene, { sensorConfig } from '../components/ModelScene';
+import ModelScene from '../components/ModelScene';
+import { sensorConfig } from '../constants/sensorConfig';
 import CameraController from '../components/CameraController';
 import FireSensorHandler from '../components/FireSensorHandler';
 import FireEffect from '../components/FireEffect';
@@ -177,7 +178,6 @@ function ThirdFloorModel({ fireSource, activeFireSources }) {
             {fireSource && (
                 <EvacuationRoute 
                     fireSource={activeFireSources}
-                    showAllRoutes={true}
                     highlightAllPaths={true}
                     forceShowPaths={true}
                 />

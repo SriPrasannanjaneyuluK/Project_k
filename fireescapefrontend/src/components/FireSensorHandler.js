@@ -147,10 +147,10 @@ const FireSensorHandler = ({ onSensorTriggered }) => {
                 console.log('🔄 MQTT client reconnecting...');
             });
 
-            } catch (error) {
+        } catch (error) {
             console.error('Error connecting to MQTT broker:', error.message);
             scheduleReconnect();
-            }
+        }
     }, [onSensorTriggered, scheduleReconnect]);
         
     useEffect(() => {

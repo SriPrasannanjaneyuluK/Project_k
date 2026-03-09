@@ -1,3 +1,59 @@
+/* Main content layout: row on desktop, column on mobile */
+.contentLayout {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(16px, 2vw, 24px);
+    padding: clamp(16px, 2vw, 24px);
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.contentLayout__canvas {
+    width: 100%;
+    max-width: 960px;
+    height: clamp(360px, 70vh, 900px);
+    min-height: 360px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+    .contentLayout {
+        flex-direction: column;
+        flex-wrap: wrap;
+        max-width: 100%;
+        padding: clamp(12px, 2vw, 16px);
+    }
+    .contentLayout__canvas {
+        max-width: 100%;
+        width: 100%;
+        min-height: 320px;
+        height: clamp(320px, 50vh, 500px);
+    }
+    .rightPanel {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .contentLayout {
+        padding: 10px;
+    }
+    .contentLayout__canvas {
+        min-height: 280px;
+    }
+}
+
 /* Right Panel Styles */
 .rightPanel {
     width: clamp(280px, 90vw, 300px);
@@ -131,8 +187,41 @@
     color: #000;
 }
 
+/* Page Header title - visible font and size */
+.pageHeader__title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    color: #fff;
+}
+
+/* Page Header - mobile: logo left, title center */
+@media (max-width: 1024px) {
+    .pageHeader {
+        justify-content: flex-start;
+    }
+    .pageHeader__logoWrap {
+        flex: 0 0 auto;
+    }
+    .pageHeader__logoWrap .pageHeader__logo,
+    .pageHeader__logoWrap img {
+        width: 72px !important;
+        height: 72px !important;
+        min-width: 72px !important;
+        min-height: 72px !important;
+    }
+    .pageHeader__title {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        font-size: 18px !important;
+        font-weight: 700;
+    }
+}
+
 /* Responsive Styles */
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
     .rightPanel {
         width: 100%;
         max-width: 100%;

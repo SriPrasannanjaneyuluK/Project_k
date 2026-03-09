@@ -5,7 +5,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 50px;
+  min-height: 64px;
+  height: auto;
   position: relative;
 }
 .header__brand {
@@ -14,15 +15,25 @@
   gap: 12px;
 }
 .header__logo {
-  height: 32px;
-  width: 32px;
-  margin-right: 12px;
+  height: 64px;
+  width: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  flex-shrink: 0;
   object-fit: contain;
 }
 .header__title {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  color: #fff;
+}
+.header__titleCenter {
+  display: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #fff;
 }
 .header__nav {
   display: flex;
@@ -387,19 +398,41 @@
     padding: 10px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
   .header {
     flex-direction: row;
-    height: 50px;
-    padding: 0 16px;
+    min-height: 72px;
+    padding: 8px 12px 8px 16px;
     gap: 0;
   }
   .header__brand {
+    flex: 0 0 auto;
     flex-direction: row;
-    gap: 6px;
+    gap: 0;
+  }
+  .header__brand .header__title {
+    display: none;
+  }
+  .header__titleCenter {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    min-width: 0;
+    color: #fff;
+  }
+  .header__logo {
+    height: 72px;
+    width: 72px;
+    min-width: 72px;
+    min-height: 72px;
   }
   .header__title {
-    font-size: 18px;
+    font-size: 20px;
   }
   .header__nav {
     display: none;
@@ -515,9 +548,16 @@
   .rightPanel__toggle {
     display: none;
   }
+  .rightPanel__sectionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
   .rightPanel__section {
     width: 100%;
-    height: calc(50% - 12px);
+    height: auto;
+    min-height: 200px;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -1237,7 +1277,7 @@
 
     .rightPanel__sectionsContainer {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         gap: 1rem;
         height: 100%;
         width: 100%;
@@ -1249,8 +1289,9 @@
     .rightPanel__section {
         flex: 1;
         min-width: 0;
-        width: 50%;
-        height: 100%;
+        width: 100%;
+        min-height: 200px;
+        height: auto;
         display: flex;
         flex-direction: column;
         background: var(--card-bg);
@@ -1367,8 +1408,8 @@
     }
 
     .rightPanel__sectionsContainer {
-        flex-direction: row;
-        height: calc(100% - 60px);
+        flex-direction: column;
+        height: auto;
         width: 100%;
         max-width: 100%;
         margin: 0;

@@ -1,0 +1,385 @@
+/* Page Header */
+.pageHeader {
+    /* Base styles from inline; media overrides below */
+}
+
+.pageHeader__logoWrap {
+    /* Base styles from inline */
+}
+
+/* Main content layout: row on desktop, column on mobile */
+.contentLayout {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(16px, 2vw, 24px);
+    padding: clamp(16px, 2vw, 24px);
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.contentLayout__canvas {
+    width: 100%;
+    max-width: 960px;
+    height: clamp(360px, 70vh, 900px);
+    min-height: 360px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+    .contentLayout {
+        flex-direction: column;
+        flex-wrap: wrap;
+        max-width: 100%;
+        padding: clamp(12px, 2vw, 16px);
+    }
+    .contentLayout__canvas {
+        max-width: 100%;
+        width: 100%;
+        min-height: 320px;
+        height: clamp(320px, 50vh, 500px);
+    }
+    .rightPanel {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .contentLayout {
+        padding: 10px;
+    }
+    .contentLayout__canvas {
+        min-height: 280px;
+    }
+}
+
+/* Right Panel Styles */
+.rightPanel {
+    width: clamp(280px, 90vw, 300px);
+    background: #fff;
+    border-radius: 8px;
+    padding: clamp(15px, 2vw, 20px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(15px, 2vw, 20px);
+    flex: 0 1 auto;
+    min-width: 280px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.rightPanel__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rightPanel__title {
+    font-size: clamp(16px, 1.8vw, 18px);
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.rightPanel__imgContainer {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.rightPanel__imgContainer.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.rightPanel__imgContainer.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.rightPanel__img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.rightPanel__placeholder {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    min-height: 200px;
+}
+
+.rightPanel__placeholder.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rightPanel__placeholder.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.rightPanel__placeholderIcon {
+    font-size: 32px;
+}
+
+.rightPanel__placeholderText {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Fire Status Section */
+.fireStatus {
+    padding: clamp(16px, 2vw, 20px);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+}
+
+.fireStatus__active {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+    color: #000;
+    border: 2px solid #d32f2f;
+    box-shadow: 0 4px 20px rgba(211, 47, 47, 0.15);
+    animation: alertPulse 2s ease-in-out infinite;
+}
+
+@keyframes alertPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(211, 47, 47, 0.15); }
+    50% { box-shadow: 0 4px 28px rgba(211, 47, 47, 0.35); }
+}
+
+.fireStatus__inactive {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #555;
+    border: 1px solid #dee2e6;
+}
+
+.fireStatus__title {
+    margin: 0 0 clamp(10px, 1.2vw, 14px) 0;
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.fireStatus__active .fireStatus__title {
+    color: #c62828;
+    text-shadow: none;
+}
+
+.fireStatus__inactive .fireStatus__title {
+    color: #6c757d;
+    font-size: clamp(15px, 1.7vw, 18px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.fireStatus__message {
+    font-size: clamp(13px, 1.4vw, 15px);
+    font-weight: 600;
+    color: #000;
+    line-height: 1.5;
+}
+
+.fireStatus__divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d32f2f, transparent);
+    margin: 10px 0;
+    border: none;
+}
+
+.fireStatus__locationBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #ef9a9a;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.fireStatus__locationIcon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.fireStatus__locationLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.fireStatus__locationValue {
+    font-size: 15px;
+    font-weight: 700;
+    color: #c62828;
+}
+
+.fireStatus__routeBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.fireStatus__routeIcon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.fireStatus__routeLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.fireStatus__routeValue {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2e7d32;
+}
+
+.fireStatus__actionBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border: 1px solid #81c784;
+    border-radius: 8px;
+    padding: 10px 14px;
+    animation: actionBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes actionBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.fireStatus__actionIcon {
+    font-size: 22px;
+    font-weight: 900;
+    color: #2e7d32;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.fireStatus__actionText {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d32;
+    letter-spacing: 0.3px;
+}
+
+.fireStatus__details {
+    font-size: clamp(12px, 1.3vw, 13px);
+    opacity: 0.9;
+    line-height: 1.4;
+    color: #000;
+}
+
+/* Page Header title - visible font and size */
+.pageHeader__title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    color: #fff;
+}
+
+/* Page Header - mobile: logo left, title center */
+@media (max-width: 1024px) {
+    .pageHeader {
+        justify-content: flex-start;
+    }
+    .pageHeader__logoWrap {
+        flex: 0 0 auto;
+    }
+    .pageHeader__logoWrap .pageHeader__logo,
+    .pageHeader__logoWrap img {
+        width: 72px !important;
+        height: 72px !important;
+        min-width: 72px !important;
+        min-height: 72px !important;
+    }
+    .pageHeader__title {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        font-size: 18px !important;
+        font-weight: 700;
+    }
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .rightPanel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .rightPanel__imgContainer {
+        min-height: 180px;
+    }
+
+    .rightPanel__placeholder {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 400px) {
+    .rightPanel__imgContainer {
+        min-height: 160px;
+    }
+
+    .rightPanel__placeholder {
+        min-height: 160px;
+    }
+
+    .rightPanel__placeholderIcon {
+        font-size: 28px;
+    }
+
+    .rightPanel__placeholderText {
+        font-size: 13px;
+    }
+}
